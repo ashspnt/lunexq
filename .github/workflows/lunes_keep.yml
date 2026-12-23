@@ -27,13 +27,15 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: 🛠️ 准备 Gost 工具
+      - name: 🛠️ 准备 sing-box 工具
         run: |
-          wget https://github.com/ginuerzh/gost/releases/download/v2.11.5/gost-linux-amd64-2.11.5.gz
-          gunzip gost-linux-amd64-2.11.5.gz
-          chmod +x gost-linux-amd64-2.11.5
-          mv gost-linux-amd64-2.11.5 gost
-          echo "✅ Gost 已就绪"
+          SINGBOX_VER="1.13.16"
+          wget "https://github.com/SagerNet/sing-box/releases/download/v${SINGBOX_VER}/sing-box-${SINGBOX_VER}-linux-amd64.tar.gz"
+          tar -xzf "sing-box-${SINGBOX_VER}-linux-amd64.tar.gz"
+          mv "sing-box-${SINGBOX_VER}-linux-amd64/sing-box" ./sing-box
+          rm -rf "sing-box-${SINGBOX_VER}-linux-amd64.tar.gz" "sing-box-${SINGBOX_VER}-linux-amd64"
+          chmod +x sing-box
+          echo "✅ sing-box 已就绪"
 
       - name: 🛠️ 安装系统依赖
         run: |
